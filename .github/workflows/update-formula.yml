@@ -19,7 +19,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "Updating to version $VERSION"
-          
+
           # Function to get sha256
           get_sha256() {
             local url=$1
@@ -27,7 +27,7 @@ jobs:
           }
 
           TAG="v$VERSION"
-          BASE_URL="https://github.com/payhawk/opencode/releases/download/$TAG"
+          BASE_URL="https://github.com/CommerceOS/opencode/releases/download/$TAG"
 
           # Darwin ARM64
           SHA_DARWIN_ARM64=$(get_sha256 "$BASE_URL/opencode-darwin-arm64.tar.gz")
@@ -43,10 +43,10 @@ jobs:
 
           # Update the checksums - using specific anchors from the file
           # This is a bit brittle, a better approach might be a template engine but sed is standard for simple taps
-          
+
           # We'll use line numbers or unique context to replace the 000... placeholders
           # The order in the file: Darwin ARM64, Darwin X64, Linux ARM64, Linux X64
-          
+
           # Replace placeholders one by one
           # Darwin ARM64
           sed -i "0,/0000000000000000000000000000000000000000000000000000000000000000/s//${SHA_DARWIN_ARM64}/" Formula/opencode.rb

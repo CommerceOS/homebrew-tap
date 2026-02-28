@@ -1,14 +1,14 @@
 # homebrew-tap
 
-Homebrew tap for Payhawk Opencode.
+Homebrew tap for CommerceOS Opencode.
 
 ## Usage
 
 ```bash
-brew tap payhawk/tap
+brew tap CommerceOS/tap
 brew install opencode
 ```
 
 ## Maintenance
 
-This repository is automatically updated by the [Opencode](https://github.com/payhawk/opencode) CI/CD pipeline whenever a new release is created.
+This repository is automatically updated by the [Opencode](https://github.com/CommerceOS/opencode) CI/CD pipeline whenever a new release is created.
